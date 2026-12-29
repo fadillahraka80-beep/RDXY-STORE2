@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Katalog Template Web — Raka Fadillah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style_2.css">
+</head>
+<body class="antialiased">
+
+    <aside class="side-navbar">
+        <div class="flex items-center justify-between w-full">
+            <a href="halaman utama2.html" class="font-mono font-bold text-base text-slate-900 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#4f46e5]"></span>RDXY<span class="text-[#4f46e5]">.store</span></a>
+            <a href="halaman utama2.html" class="lg:hidden btn-filter text-xs px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i><span>Kembali ke Beranda</span></a>
+        </div>
+
+        <ul class="side-nav-list text-xs sm:text-sm font-medium">
+            <li><a href="halaman utama2.html" class="nav-link"><i data-lucide="arrow-left" class="w-4 h-4 text-[#4f46e5]"></i><span>Kembali ke Beranda</span></a></li>
+            <li><a href="produk.html" class="nav-link"><i data-lucide="package" class="w-4 h-4 text-[#4f46e5]"></i><span>Akun & Poster</span></a></li>
+            <li><a href="tutorial.html" class="nav-link"><i data-lucide="book-open" class="w-4 h-4 text-[#4f46e5]"></i><span>Tips & Tutorial</span></a></li>
+            <li><a href="admin.html" class="nav-link"><i data-lucide="cpu" class="w-4 h-4 text-[#4f46e5]"></i><span>Collector</span></a></li>
+        </ul>
+
+        <div class="side-navbar-foot mt-auto pt-4 border-t border-slate-200">
+            <a href="halaman utama2.html" class="btn-filter text-xs px-3.5 py-2 rounded-xl inline-flex items-center justify-center gap-1.5 w-full"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i><span>Kembali ke Beranda</span></a>
+        </div>
+    </aside>
+
+    <div class="main-content">
+        <section class="py-12 container-box">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="font-mono text-xs uppercase tracking-widest text-[#4f46e5] bg-indigo-50 border border-indigo-200 px-3.5 py-1 rounded-full">Katalog Coding & Web</span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3 mb-2">Template Website & Script</h1>
+                <p class="text-slate-500 text-xs sm:text-sm">Mentahan kode web siap pakai, ringan, rapat, dan responsif di berbagai perangkat.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 bg-slate-50 border border-slate-200 p-4 rounded-2xl mb-8">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="filterTemplate('semua', this)" class="btn-filter active text-xs px-4 py-2 rounded-xl cursor-pointer">Semua Template</button>
+                    <button type="button" onclick="filterTemplate('landing', this)" class="btn-filter text-xs px-4 py-2 rounded-xl cursor-pointer">Landing Page</button>
+                    <button type="button" onclick="filterTemplate('mikrotik', this)" class="btn-filter text-xs px-4 py-2 rounded-xl cursor-pointer">Hotspot Mikrotik</button>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span id="total-template-label" class="font-mono text-[11px] text-slate-600 font-semibold">Total: 5 Template Ready</span>
+                    <button type="button" onclick="acakTemplate()" class="btn-emerald text-xs px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 cursor-pointer"><i data-lucide="shuffle" class="w-3.5 h-3.5"></i><span>Acak</span></button>
+                </div>
+            </div>
+
+            <div id="grid-template" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+    </div>
+
+    <div id="preview-gambar-modal" onclick="if(event.target === this) tutupPreviewGambar()" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-[2500] flex items-center justify-center p-4">
+        <div id="preview-gambar-box" class="emerald-card featured max-w-lg w-full p-4">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="min-w-0">
+                    <span id="preview-gambar-kategori" class="inline-block bg-indigo-50 border border-indigo-200 text-[#4f46e5] font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full">PREVIEW</span>
+                    <h3 id="preview-gambar-judul" class="text-slate-900 text-sm sm:text-base font-bold truncate mt-1">Judul Template</h3>
+                </div>
+                <button type="button" onclick="tutupPreviewGambar()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-xl text-xs font-mono cursor-pointer shrink-0">
+                    Tutup
+                </button>
+            </div>
+            <div class="w-full max-h-[65vh] rounded-xl overflow-hidden bg-slate-100 border border-slate-200 flex items-center justify-center">
+                <img id="preview-gambar-img" src="" alt="Preview Template" class="w-full h-auto max-h-[65vh] object-contain">
+            </div>
+        </div>
+    </div>
+
+    <div id="order-modal" onclick="if(event.target === this) tutupQuickOrder()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[2000] flex items-center justify-center p-4">
+        <div class="emerald-card featured max-w-xs w-full p-6 text-center">
+            <span class="inline-block bg-indigo-50 border border-indigo-200 text-[#4f46e5] font-mono text-[10px] px-2.5 py-0.5 rounded-full font-bold">KONFIRMASI TEMPLATE</span>
+            <h3 id="modal-nama-produk" class="text-slate-900 text-lg font-bold mt-2.5 mb-1">Nama Template</h3>
+            <p id="modal-detail-produk" class="text-[#4f46e5] font-bold text-sm mb-4">Harga</p>
+            <div class="flex gap-2">
+                <button type="button" onclick="tutupQuickOrder()" class="flex-1 bg-slate-100 text-slate-700 py-2 rounded-xl text-xs font-semibold cursor-pointer">Batal</button>
+                <a id="modal-wa-link" href="#" target="_blank" class="btn-emerald flex-[2] py-2 rounded-xl text-xs inline-flex items-center justify-center gap-1">Beli via WA</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const NOMOR_WA_ADMIN = "628871511715";
+
+        function buatIlustrasiTemplate(judul, tag, warnaA, warnaB) {
+            const safeJudul = encodeURIComponent(judul);
+            const safeTag = encodeURIComponent(tag);
+            return `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='${encodeURIComponent(warnaA)}'/><stop offset='100%' stop-color='${encodeURIComponent(warnaB)}'/></linearGradient></defs><rect width='640' height='360' fill='url(%23g)'/><rect x='42' y='42' width='556' height='276' rx='18' fill='%23ffffff' fill-opacity='0.14' stroke='%23ffffff' stroke-opacity='0.35' stroke-width='2'/><circle cx='74' cy='70' r='5' fill='%23fda4af'/><circle cx='92' cy='70' r='5' fill='%23fde047'/><circle cx='110' cy='70' r='5' fill='%2386efac'/><rect x='496' y='58' width='84' height='24' rx='12' fill='%230f172a' fill-opacity='0.5'/><text x='538' y='74' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-size='11' font-weight='bold'>${safeTag}</text><text x='320' y='192' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-size='24' font-weight='bold'>${safeJudul}</text></svg>`;
+        }
+
+        function bukaPreviewGambar(src, judul, kategori) {
+            const modal = document.getElementById("preview-gambar-modal");
+            const img = document.getElementById("preview-gambar-img");
+            const titleEl = document.getElementById("preview-gambar-judul");
+            const badgeEl = document.getElementById("preview-gambar-kategori");
+            if (!modal || !img) return;
+
+            img.onerror = null;
+            img.src = src || buatIlustrasiTemplate(judul || "TEMPLATE", "PREVIEW", "#4f46e5", "#0f172a");
+            img.alt = judul || "Preview Template";
+            if (titleEl) titleEl.innerText = judul || "Judul Template";
+            if (badgeEl) badgeEl.innerText = kategori || "PREVIEW";
+
+            modal.classList.add("aktif");
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function tutupPreviewGambar() {
+            const modal = document.getElementById("preview-gambar-modal");
+            if (modal) modal.classList.remove("aktif");
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") tutupPreviewGambar();
+        });
+
+        const DAFTAR_TEMPLATE = [
+            {
+                id: 1,
+                kategori: "landing",
+                badge: "LANDING PAGE",
+                nama: "Template Store Digital Modern",
+                harga: "Rp 55.000",
+                deskripsi: "Halaman promo & katalog modern dengan tata letak galeri, ringan di HP dan desktop.",
+                gambar: buatIlustrasiTemplate("STORE GALERI UI", "HTML/CSS", "#4f46e5", "#0f172a")
+            },
+            {
+                id: 2,
+                kategori: "landing",
+                badge: "LANDING PAGE",
+                nama: "Template Portofolio & Jasa",
+                harga: "Rp 45.000",
+                deskripsi: "Cocok untuk jasa editing, desain, atau pembuatan website dengan tombol order WA.",
+                gambar: buatIlustrasiTemplate("PORTFOLIO WEB", "RESPONSIVE", "#6366f1", "#1e293b")
+            },
+            {
+                id: 3,
+                kategori: "landing",
+                badge: "LANDING PAGE",
+                nama: "Template Linktree / Bio Hub",
+                harga: "Rp 35.000",
+                deskripsi: "Kumpulan tautan sosial media, katalog, dan info kontak dalam satu halaman ringkas.",
+                gambar: buatIlustrasiTemplate("BIO LINK HUB", "FAST LOAD", "#06b6d4", "#0f172a")
+            },
+            {
+                id: 4,
+                kategori: "mikrotik",
+                badge: "HOTSPOT MIKROTIK",
+                nama: "Voucher Hotspot Login Pro",
+                harga: "Rp 50.000",
+                deskripsi: "Halaman login voucher WiFi/RT-RW Net dengan input kode cepat dan info paket.",
+                gambar: buatIlustrasiTemplate("MIKROTIK LOGIN", "HOTSPOT", "#8b5cf6", "#172554")
+            },
+            {
+                id: 5,
+                kategori: "mikrotik",
+                badge: "HOTSPOT MIKROTIK",
+                nama: "Status & Daftar Harga WiFi",
+                harga: "Rp 60.000",
+                deskripsi: "Tampilan status kuota/waktu aktif plus daftar harga paket voucher yang mudah dibaca.",
+                gambar: buatIlustrasiTemplate("WIFI STATUS & PLAN", "MIKROTIK", "#7c3aed", "#0f172a")
+            }
+        ];
+
+        let kategoriTemplateAktif = "semua";
+        let daftarTemplateTampil = [...DAFTAR_TEMPLATE];
+
+        function renderTemplate(list) {
+            const grid = document.getElementById("grid-template");
+            const label = document.getElementById("total-template-label");
+            if (!grid) return;
+
+            grid.innerHTML = "";
+            list.forEach((item) => {
+                const card = document.createElement("div");
+                card.className = "emerald-card p-4 flex flex-col justify-between";
+
+                const namaAman = item.nama.replace(/'/g, "");
+                card.innerHTML = `
+                    <div>
+                        <div onclick="bukaPreviewGambar(this.querySelector('img').currentSrc || this.querySelector('img').src, '${namaAman}', '${item.badge}')"
+                             title="Klik untuk memperbesar gambar"
+                             class="w-full h-40 rounded-xl overflow-hidden mb-3 bg-slate-100 border border-slate-200 relative group cursor-zoom-in">
+                            <img src="${item.gambar}" alt="${item.nama}" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
+                            <span class="absolute top-2.5 right-2.5 bg-white/95 border border-slate-200 text-slate-900 font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">${item.badge}</span>
+                            <span class="absolute bottom-2.5 left-2.5 bg-slate-900/80 text-white font-mono text-[10px] px-2.5 py-0.5 rounded-full opacity-95 group-hover:opacity-100 transition-opacity">Lihat Gambar</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900 mb-1">${item.nama}</h3>
+                        <div class="text-lg font-extrabold text-[#4f46e5] mb-1.5">${item.harga}</div>
+                        <p class="text-slate-500 text-xs leading-relaxed mb-4">${item.deskripsi}</p>
+                    </div>
+                    <button type="button" onclick="bukaQuickOrder('${namaAman}', '${item.harga}')" class="btn-emerald w-full py-2.5 rounded-xl text-xs cursor-pointer">
+                        Beli Template
+                    </button>
+                `;
+                grid.appendChild(card);
+            });
+
+            if (label) {
+                label.innerText = `Total: ${list.length} Template Ready`;
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function filterTemplate(kategori, tombol) {
+            kategoriTemplateAktif = kategori;
+
+            document.querySelectorAll(".btn-filter").forEach((btn) => {
+                if (btn.closest(".bg-slate-50")) {
+                    btn.classList.remove("active");
+                }
+            });
+            if (tombol) tombol.classList.add("active");
+
+            daftarTemplateTampil = kategori === "semua"
+                ? [...DAFTAR_TEMPLATE]
+                : DAFTAR_TEMPLATE.filter((t) => t.kategori === kategori);
+
+            renderTemplate(daftarTemplateTampil);
+        }
+
+        function acakTemplate() {
+            const sumber = kategoriTemplateAktif === "semua"
+                ? [...DAFTAR_TEMPLATE]
+                : DAFTAR_TEMPLATE.filter((t) => t.kategori === kategoriTemplateAktif);
+
+            for (let i = sumber.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [sumber[i], sumber[j]] = [sumber[j], sumber[i]];
+            }
+            daftarTemplateTampil = sumber;
+            renderTemplate(daftarTemplateTampil);
+        }
+
+        function bukaQuickOrder(nama, harga) {
+            let namaClient = "Pengunjung";
+            try { namaClient = localStorage.getItem("rdxy_client_name") || "Pengunjung"; } catch (e) {}
+
+            document.getElementById("modal-nama-produk").innerText = nama;
+            document.getElementById("modal-detail-produk").innerText = harga;
+
+            const pesan = `Halo Admin RDXY.store, saya *${namaClient}* mau pesan template:\n• Template: *${nama}*\n• Harga: *${harga}*`;
+            document.getElementById("modal-wa-link").href = `https://wa.me/${NOMOR_WA_ADMIN}?text=${encodeURIComponent(pesan)}`;
+            document.getElementById("order-modal").classList.add("open");
+        }
+
+        function tutupQuickOrder() {
+            document.getElementById("order-modal").classList.remove("open");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderTemplate(daftarTemplateTampil);
+        });
+    </script>
+</body>
+</html>

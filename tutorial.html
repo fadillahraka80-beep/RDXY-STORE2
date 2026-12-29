@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tips & Tutorial — RDXY.store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style_2.css">
+</head>
+<body class="antialiased">
+
+    <aside class="side-navbar">
+        <div class="flex items-center justify-between w-full">
+            <a href="halaman utama2.html" class="font-mono font-bold text-base text-slate-900 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#4f46e5]"></span>RDXY<span class="text-[#4f46e5]">.store</span>
+            </a>
+            <a href="halaman utama2.html" class="lg:hidden btn-emerald-outline text-xs px-4 py-2 rounded-xl inline-flex items-center gap-1.5">
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                <span>Kembali ke Beranda</span>
+            </a>
+        </div>
+
+        <ul class="side-nav-list text-xs sm:text-sm font-medium">
+            <li><a href="halaman utama2.html" class="nav-link"><i data-lucide="arrow-left" class="w-4 h-4 text-[#4f46e5]"></i><span>Kembali ke Beranda</span></a></li>
+            <li><a href="produk.html" class="nav-link"><i data-lucide="package" class="w-4 h-4 text-[#4f46e5]"></i><span>Akun & Poster</span></a></li>
+            <li><a href="template.html" class="nav-link"><i data-lucide="code-2" class="w-4 h-4 text-[#4f46e5]"></i><span>Template & Script</span></a></li>
+            <li><a href="admin.html" class="nav-link"><i data-lucide="cpu" class="w-4 h-4 text-[#4f46e5]"></i><span>Collector</span></a></li>
+        </ul>
+
+        <div class="side-navbar-foot mt-auto pt-4 border-t border-slate-200">
+            <a href="halaman utama2.html" class="btn-emerald-outline text-xs px-4 py-2 rounded-xl inline-flex items-center justify-center gap-1.5 w-full">
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                <span>Kembali ke Beranda</span>
+            </a>
+        </div>
+    </aside>
+
+    <div class="main-content">
+        <section class="py-10 container-box">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="font-mono text-xs uppercase tracking-widest text-[#4f46e5] bg-indigo-50 border border-indigo-200 px-3.5 py-1 rounded-full">Pusat Edukasi & Teks Panduan</span>
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-4 mb-3">Tips, Panduan & Shortcut Kerja</h1>
+                <p class="text-slate-500 text-sm">Panduan teks praktis ganti nama, ganti warna, lokasi edit file, aplikasi yang dipakai, shortcut keyboard, serta tips merawat proyek.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10">
+                <button type="button" onclick="filterTutorial('all', this)" class="btn-emerald-outline active-tab px-5 py-2 rounded-xl text-xs cursor-pointer">Semua Panduan</button>
+                <button type="button" onclick="filterTutorial('web', this)" class="btn-emerald-outline px-5 py-2 rounded-xl text-xs cursor-pointer">Ganti Nama & Warna</button>
+                <button type="button" onclick="filterTutorial('editing', this)" class="btn-emerald-outline px-5 py-2 rounded-xl text-xs cursor-pointer">Aplikasi & Shortcut</button>
+                <button type="button" onclick="filterTutorial('jaringan', this)" class="btn-emerald-outline px-5 py-2 rounded-xl text-xs cursor-pointer">Lokasi File & Tips Lain</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="tutorial-grid">
+                <article class="tutorial-card overflow-hidden flex flex-col justify-between group cursor-pointer" data-kategori="web" onclick="bukaPanduanByIndex(0)">
+                    <div>
+                        <div class="w-full h-44 relative bg-slate-100 overflow-hidden">
+                            <img src="images/tips ganti nama.jpeg"
+                                alt="Tips Ganti Nama"
+                                onerror="this.onerror=null; this.src='c:\Users\MyBook SAGA 10\Pictures\tips ganti nama.jpeg';"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-[#4f46e5] text-white font-mono text-[10px] font-bold px-2.5 py-1 rounded-full">GANTI NAMA</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between text-[11px] font-mono text-[#4f46e5] mb-2"><span>WEB & KATALOG</span><span class="text-slate-400">Panduan Teks</span></div>
+                            <h3 class="text-slate-900 font-bold text-lg mb-2 group-hover:text-[#4f46e5] transition-colors">Cara Ganti Nama Toko, Produk & Judul</h3>
+                            <p class="text-slate-500 text-xs leading-relaxed">Langkah mengubah judul halaman, nama brand, dan daftar nama produk tanpa merusak struktur tag.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6"><span class="btn-emerald w-full py-2.5 rounded-xl text-xs inline-flex items-center justify-center gap-2"><i data-lucide="book-open" class="w-4 h-4"></i><span>Baca Panduan</span></span></div>
+                </article>
+
+                <article class="tutorial-card overflow-hidden flex flex-col justify-between group cursor-pointer" data-kategori="web" onclick="bukaPanduanByIndex(1)">
+                    <div>
+                        <div class="w-full h-44 relative bg-slate-100 overflow-hidden">
+                            <img src="c:\Users\MyBook SAGA 10\Pictures\tips ganti nama.jpeg" alt="Ganti Warna" onerror="this.onerror=null; this.src='wallpaper vasto lorde.jpeg';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-[#4f46e5] text-white font-mono text-[10px] font-bold px-2.5 py-1 rounded-full">GANTI WARNA</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between text-[11px] font-mono text-[#4f46e5] mb-2"><span>STYLE & TEMA</span><span class="text-slate-400">Panduan Warna</span></div>
+                            <h3 class="text-slate-900 font-bold text-lg mb-2 group-hover:text-[#4f46e5] transition-colors">Cara Ganti Warna Tema, Tombol & Border</h3>
+                            <p class="text-slate-500 text-xs leading-relaxed">Panduan mengatur kode warna, kelas utilitas, dan kontras agar tampilan tetap rapi dan terbaca.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6"><span class="btn-emerald w-full py-2.5 rounded-xl text-xs inline-flex items-center justify-center gap-2"><i data-lucide="palette" class="w-4 h-4"></i><span>Baca Panduan</span></span></div>
+                </article>
+
+                <article class="tutorial-card overflow-hidden flex flex-col justify-between group cursor-pointer" data-kategori="jaringan" onclick="bukaPanduanByIndex(2)">
+                    <div>
+                        <div class="w-full h-44 relative bg-slate-100 overflow-hidden">
+                            <img src="wallpaper kapten toshiro 1.jpeg" alt="Lokasi File" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-[#4f46e5] text-white font-mono text-[10px] font-bold px-2.5 py-1 rounded-full">LOKASI FILE</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between text-[11px] font-mono text-[#4f46e5] mb-2"><span>STRUKTUR PROYEK</span><span class="text-slate-400">Panduan Lokasi</span></div>
+                            <h3 class="text-slate-900 font-bold text-lg mb-2 group-hover:text-[#4f46e5] transition-colors">Dimana Harus Diganti? Peta File & Bagian</h3>
+                            <p class="text-slate-500 text-xs leading-relaxed">Menentukan file dan bagian mana yang diedit untuk tampilan, teks/produk, skrip, atau data backend.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6"><span class="btn-emerald w-full py-2.5 rounded-xl text-xs inline-flex items-center justify-center gap-2"><i data-lucide="folder-search" class="w-4 h-4"></i><span>Baca Panduan</span></span></div>
+                </article>
+
+                <article class="tutorial-card overflow-hidden flex flex-col justify-between group cursor-pointer" data-kategori="editing" onclick="bukaPanduanByIndex(3)">
+                    <div>
+                        <div class="w-full h-44 relative bg-slate-100 overflow-hidden">
+                            <img src="wallpaper ulquiora 4.jpeg" alt="Aplikasi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-[#4f46e5] text-white font-mono text-[10px] font-bold px-2.5 py-1 rounded-full">APLIKASI</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between text-[11px] font-mono text-[#4f46e5] mb-2"><span>TOOLS & STACK</span><span class="text-slate-400">Panduan Aplikasi</span></div>
+                            <h3 class="text-slate-900 font-bold text-lg mb-2 group-hover:text-[#4f46e5] transition-colors">Harus Menggunakan Aplikasi Apa Saja?</h3>
+                            <p class="text-slate-500 text-xs leading-relaxed">Daftar aplikasi utama untuk ngoding, uji tampilan di browser, menjalankan backend, dan menyiapkan aset visual.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6"><span class="btn-emerald w-full py-2.5 rounded-xl text-xs inline-flex items-center justify-center gap-2"><i data-lucide="layers" class="w-4 h-4"></i><span>Baca Panduan</span></span></div>
+                </article>
+
+                <article class="tutorial-card overflow-hidden flex flex-col justify-between group cursor-pointer" data-kategori="editing" onclick="bukaPanduanByIndex(4)">
+                    <div>
+                        <div class="w-full h-44 relative bg-slate-100 overflow-hidden">
+                            <img src="wallpaper vasto lorde.jpeg" alt="Shortcut" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-[#4f46e5] text-white font-mono text-[10px] font-bold px-2.5 py-1 rounded-full">SHORTCUT</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between text-[11px] font-mono text-[#4f46e5] mb-2"><span>KECEPATAN KERJA</span><span class="text-slate-400">Panduan Shortcut</span></div>
+                            <h3 class="text-slate-900 font-bold text-lg mb-2 group-hover:text-[#4f46e5] transition-colors">Cara Shortcut Keyboard Supaya Kerja Cepat</h3>
+                            <p class="text-slate-500 text-xs leading-relaxed">Pintasan keyboard di editor dan browser untuk simpan, cari-ganti, komentar kode, serta buka inspeksi.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6"><span class="btn-emerald w-full py-2.5 rounded-xl text-xs inline-flex items-center justify-center gap-2"><i data-lucide="keyboard" class="w-4 h-4"></i><span>Baca Panduan</span></span></div>
+                </article>
+
+                <article class="tutorial-card overflow-hidden flex flex-col justify-between group cursor-pointer" data-kategori="jaringan" onclick="bukaPanduanByIndex(5)">
+                    <div>
+                        <div class="w-full h-44 relative bg-slate-100 overflow-hidden">
+                            <img src="wallpaper kapten toshiro 1.jpeg" alt="Tips Lainnya" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-[#4f46e5] text-white font-mono text-[10px] font-bold px-2.5 py-1 rounded-full">TIPS LAINNYA</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between text-[11px] font-mono text-[#4f46e5] mb-2"><span>ALUR KERJA AMAN</span><span class="text-slate-400">Panduan Tambahan</span></div>
+                            <h3 class="text-slate-900 font-bold text-lg mb-2 group-hover:text-[#4f46e5] transition-colors">Tips Tambahan: Backup, Cek Error & Publikasi</h3>
+                            <p class="text-slate-500 text-xs leading-relaxed">Kebiasaan penting supaya proyek tetap aman, mudah diperbaiki saat error, dan siap diunggah.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6"><span class="btn-emerald w-full py-2.5 rounded-xl text-xs inline-flex items-center justify-center gap-2"><i data-lucide="file-text" class="w-4 h-4"></i><span>Baca Panduan</span></span></div>
+                </article>
+            </div>
+        </section>
+    </div>
+
+    <div id="media-modal" onclick="if(event.target === this) tutupMediaModal()" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-[2000] hidden items-center justify-center p-4">
+        <div class="modal-content-box bg-white border border-slate-200 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <span id="modal-kategori" class="bg-indigo-50 border border-indigo-200 text-[#4f46e5] font-mono text-xs px-3 py-1 rounded-full font-bold">KATEGORI</span>
+                <button type="button" onclick="tutupMediaModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-rose-500 text-slate-700 hover:text-white flex items-center justify-center cursor-pointer transition-colors"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <h2 id="modal-judul" class="text-slate-900 text-xl font-extrabold mb-5">Judul</h2>
+            <div id="modal-media-container" class="hidden w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 mb-6"></div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-6">
+                <h4 class="text-xs font-mono uppercase tracking-wider text-[#4f46e5] mb-2">Langkah-Langkah:</h4>
+                <div id="modal-isi" class="text-slate-700 text-sm leading-relaxed whitespace-pre-line"></div>
+            </div>
+            <button type="button" onclick="tutupMediaModal()" class="btn-emerald w-full py-3 rounded-xl text-sm cursor-pointer">Tutup Panduan</button>
+        </div>
+    </div>
+
+    <script>
+        const DATA_PANDUAN = [
+            {
+                kategori: "PANDUAN • GANTI NAMA",
+                judul: "Cara Ganti Nama Toko, Produk & Judul Halaman",
+                isi: [
+                    "1. Buka file HTML terkait (misalnya halaman utama2.html, produk.html, atau template.html) di editor kode.",
+                    "2. Cari bagian <title>...</title> di dalam <head> untuk mengubah judul tab browser.",
+                    "3. Di dalam <body> atau array produk, cari teks brand, judul heading, atau properti nama produk lalu ganti sesuai kebutuhan.",
+                    "4. Jika nama produk dipakai juga di format pesan WhatsApp atau katalog acak, pastikan perubahannya seragam.",
+                    "5. Simpan file lalu muat ulang browser untuk memastikan tanda kutip dan kurung tetap utuh."
+                ].join("\n")
+            },
+            {
+                kategori: "PANDUAN • GANTI WARNA",
+                judul: "Cara Ganti Warna Tema, Tombol & Border",
+                isi: [
+                    "1. Cek style_2.css terlebih dahulu karena warna utama kartu, tombol, border, dan latar banyak diatur di sana.",
+                    "2. Di file HTML, perhatikan kelas warna seperti text-[#4f46e5], bg-slate-50, atau border-slate-200.",
+                    "3. Gunakan fitur cari & ganti (Find and Replace) bila ingin mengubah kode warna hex (#...) atau kelas tertentu secara merata.",
+                    "4. Perhatikan kontras teks dengan latar belakang supaya tulisan tetap jelas terbaca.",
+                    "5. Uji hasilnya di tampilan HP dan desktop."
+                ].join("\n")
+            },
+            {
+                kategori: "PANDUAN • LOKASI EDIT",
+                judul: "Dimana Harus Diganti? Panduan Lokasi File & Bagian",
+                isi: [
+                    "1. Tampilan & tata letak umum (kartu, tombol, jarak, responsif): cek style_2.css.",
+                    "2. Konten halaman & bagian utama (banner, harga paket, katalog, modal): cek file HTML yang sedang dibuka.",
+                    "3. Interaksi halaman (acak katalog, filter, preview gambar, login/logout): cek script_2.js dan blok <script> di halaman terkait.",
+                    "4. Penyimpanan data & endpoint API (produk.json, orders.json, rute server): cek folder backend dan server.js.",
+                    "5. Pastikan nama file gambar dan aset sesuai dengan nama file di folder proyek."
+                ].join("\n")
+            },
+            {
+                kategori: "PANDUAN • APLIKASI",
+                judul: "Harus Menggunakan Aplikasi Apa Saja?",
+                isi: [
+                    "1. Editor Kode: Visual Studio Code untuk mengedit file HTML, CSS, JavaScript, JSON, dan file server.",
+                    "2. Browser: Chrome, Edge, atau browser HP untuk mengecek tampilan responsif dan Console bila ada error.",
+                    "3. Runtime & Terminal: Node.js + terminal/PowerShell jika menjalankan server backend (serta Python bila dipakai oleh skrip backend).",
+                    "4. Aplikasi Desain & Konten: editor gambar/desain untuk menyiapkan banner, poster, atau ilustrasi produk."
+                ].join("\n")
+            },
+            {
+                kategori: "PANDUAN • SHORTCUT",
+                judul: "Cara Shortcut Keyboard Supaya Kerja Lebih Cepat",
+                isi: [
+                    "1. Ctrl + S: menyimpan file sebelum diuji ulang di browser.",
+                    "2. Ctrl + F / Ctrl + H: mencari kata atau kode tertentu dan menggantinya dengan teliti.",
+                    "3. Ctrl + D atau Alt + Klik: memilih beberapa kata/baris yang sama untuk diedit bersamaan.",
+                    "4. Ctrl + / : memberi atau melepas komentar pada baris kode saat menguji perubahan.",
+                    "5. F12 atau Ctrl + Shift + I di browser: membuka DevTools untuk mengecek error Console dan tampilan HP."
+                ].join("\n")
+            },
+            {
+                kategori: "PANDUAN • TIPS LAINNYA",
+                judul: "Tips Tambahan: Backup, Cek Error & Publikasi Web",
+                isi: [
+                    "1. Buat salinan cadangan (backup) sebelum melakukan perubahan besar pada file.",
+                    "2. Jika muncul error, cek pesan error pertama lalu periksa tanda kutip, tanda kurung, koma, atau penutup tag.",
+                    "3. Cek link navigasi antarhalaman agar nama file HTML yang dituju sesuai.",
+                    "4. Saat siap dipublikasikan, pastikan seluruh file HTML, CSS, JS, dan gambar ikut terunggah ke folder hosting."
+                ].join("\n")
+            }
+        ];
+
+        function filterTutorial(kategori, tombol) {
+            document.querySelectorAll(".active-tab").forEach((el) => el.classList.remove("active-tab"));
+            if (tombol) tombol.classList.add("active-tab");
+
+            document.querySelectorAll("#tutorial-grid .tutorial-card").forEach((card) => {
+                const daftarKat = (card.getAttribute("data-kategori") || "").split(/\s+/);
+                const tampil = kategori === "all" || daftarKat.includes(kategori);
+                card.style.display = tampil ? "" : "none";
+            });
+        }
+
+        function bukaPanduanByIndex(index) {
+            const data = DATA_PANDUAN[index];
+            if (!data) return;
+
+            const modal = document.getElementById("media-modal");
+            const katEl = document.getElementById("modal-kategori");
+            const judulEl = document.getElementById("modal-judul");
+            const mediaBox = document.getElementById("modal-media-container");
+            const isiEl = document.getElementById("modal-isi");
+            if (!modal) return;
+
+            if (katEl) katEl.innerText = data.kategori || "PANDUAN";
+            if (judulEl) judulEl.innerText = data.judul || "Panduan";
+            if (isiEl) isiEl.innerText = data.isi || "";
+
+            if (mediaBox) {
+                mediaBox.innerHTML = "";
+                mediaBox.classList.add("hidden");
+            }
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function tutupMediaModal() {
+            const modal = document.getElementById("media-modal");
+            const mediaBox = document.getElementById("modal-media-container");
+            if (mediaBox) {
+                mediaBox.innerHTML = "";
+                mediaBox.classList.add("hidden");
+            }
+            if (modal) {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") tutupMediaModal();
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            if (window.lucide) lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

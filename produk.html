@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Etalase Akun AM & Desain Poster — Raka Fadillah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style_2.css">
+</head>
+<body>
+    <aside class="side-navbar">
+        <div class="flex items-center justify-between w-full">
+            <a href="halaman utama2.html" class="font-mono font-bold text-base text-slate-900 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#4f46e5]"></span>RDXY<span class="text-[#4f46e5]">.store</span></a>
+            <a href="halaman utama2.html" class="lg:hidden btn-filter text-xs px-3.5 py-1.5 rounded-lg inline-flex items-center gap-1.5"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i><span>Beranda Utama</span></a>
+        </div>
+
+        <ul class="side-nav-list text-xs sm:text-sm font-medium">
+            <li><a href="halaman utama2.html" class="nav-link"><i data-lucide="arrow-left" class="w-4 h-4 text-[#4f46e5]"></i><span>Beranda Utama</span></a></li>
+            <li><a href="template.html" class="nav-link"><i data-lucide="code-2" class="w-4 h-4 text-[#4f46e5]"></i><span>Template & Script</span></a></li>
+            <li><a href="tutorial.html" class="nav-link"><i data-lucide="book-open" class="w-4 h-4 text-[#4f46e5]"></i><span>Tips & Tutorial</span></a></li>
+            <li><a href="admin.html" class="nav-link"><i data-lucide="cpu" class="w-4 h-4 text-[#4f46e5]"></i><span>Collector</span></a></li>
+        </ul>
+
+        <div class="side-navbar-foot mt-auto pt-4 border-t border-slate-200">
+            <a href="halaman utama2.html" class="btn-filter text-xs px-3.5 py-2 rounded-xl inline-flex items-center justify-center gap-1.5 w-full"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i><span>Beranda Utama</span></a>
+        </div>
+    </aside>
+
+    <div class="main-content">
+        <section class="py-10 container-box">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="font-mono text-xs uppercase tracking-widest text-[#4f46e5]">Etalase Khusus</span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 mb-2">Akun Alight Motion & Desain Poster</h1>
+                <p class="text-slate-500 text-xs sm:text-sm">Pilih produk, filter sesuai kategori, atau acak tampilannya secara random.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 bg-slate-50 border border-slate-200 p-4 rounded-2xl mb-8">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="filterProduk('semua', this)" class="btn-filter active text-xs px-4 py-2 rounded-xl cursor-pointer">Semua</button>
+                    <button type="button" onclick="filterProduk('akun', this)" class="btn-filter text-xs px-4 py-2 rounded-xl cursor-pointer">Akun AM</button>
+                    <button type="button" onclick="filterProduk('poster', this)" class="btn-filter text-xs px-4 py-2 rounded-xl cursor-pointer">Poster</button>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span id="jumlah-tampil-produk" class="font-mono text-[11px] text-slate-600 font-semibold">14 Produk</span>
+                    <button type="button" onclick="acakProduk()" class="btn-emerald text-xs px-4 py-2 rounded-xl inline-flex items-center gap-1.5 cursor-pointer"><i data-lucide="shuffle" class="w-3.5 h-3.5"></i><span>Acak Produk</span></button>
+                </div>
+            </div>
+
+            <div id="grid-etalase" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+    </div>
+
+    <div id="preview-gambar-modal" onclick="if(event.target === this) tutupPreviewGambar()" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-[2500] flex items-center justify-center p-4">
+        <div id="preview-gambar-box" class="emerald-card featured max-w-lg w-full p-4">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="min-w-0">
+                    <span id="preview-gambar-kategori" class="inline-block bg-indigo-50 border border-indigo-200 text-[#4f46e5] font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full">PREVIEW</span>
+                    <h3 id="preview-gambar-judul" class="text-slate-900 text-sm sm:text-base font-bold truncate mt-1">Judul Produk</h3>
+                </div>
+                <button type="button" onclick="tutupPreviewGambar()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-xl text-xs font-mono cursor-pointer shrink-0">
+                    Tutup
+                </button>
+            </div>
+            <div class="w-full max-h-[65vh] rounded-xl overflow-hidden bg-slate-100 border border-slate-200 flex items-center justify-center">
+                <img id="preview-gambar-img" src="" alt="Preview Produk" class="w-full h-auto max-h-[65vh] object-contain">
+            </div>
+        </div>
+    </div>
+
+    <div id="order-modal" onclick="if(event.target === this) tutupQuickOrder()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[2000] flex items-center justify-center p-4">
+        <div class="emerald-card featured max-w-xs w-full p-6 text-center">
+            <span class="inline-block bg-indigo-50 border border-indigo-200 text-[#4f46e5] font-mono text-[10px] px-2.5 py-0.5 rounded-full font-bold">KONFIRMASI PESANAN</span>
+            <h3 id="modal-nama-produk" class="text-slate-900 text-lg font-bold mt-2.5 mb-1">Nama Produk</h3>
+            <p id="modal-detail-produk" class="text-[#4f46e5] font-bold text-sm mb-3">Harga</p>
+            <div class="flex gap-2">
+                <button type="button" onclick="tutupQuickOrder()" class="flex-1 bg-slate-100 text-slate-700 py-2 rounded-xl text-xs font-semibold cursor-pointer">Batal</button>
+                <a id="modal-wa-link" href="#" target="_blank" class="btn-emerald flex-[2] py-2 rounded-xl text-xs inline-flex items-center justify-center gap-1">Beli via WA</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const NOMOR_WA_ADMIN = "628871511715";
+
+        function buatIlustrasiSVG(judul, tag, warnaA, warnaB) {
+            const safeTitle = encodeURIComponent(judul);
+            const safeTag = encodeURIComponent(tag);
+            return `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'><defs><linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='${encodeURIComponent(warnaA)}'/><stop offset='100%' stop-color='${encodeURIComponent(warnaB)}'/></linearGradient></defs><rect width='640' height='360' fill='url(%23bg)'/><circle cx='520' cy='80' r='90' fill='%23ffffff' fill-opacity='0.14'/><circle cx='120' cy='290' r='110' fill='%23ffffff' fill-opacity='0.1'/><rect x='36' y='36' width='568' height='288' rx='20' fill='none' stroke='%23ffffff' stroke-opacity='0.28' stroke-width='2'/><rect x='56' y='56' width='154' height='30' rx='15' fill='%230f172a' fill-opacity='0.55'/><text x='133' y='76' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-size='12' font-weight='bold'>${safeTag}</text><text x='320' y='186' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='26' font-weight='bold'>${safeTitle}</text></svg>`;
+        }
+
+        function bukaPreviewGambar(src, judul, kategori) {
+            const modal = document.getElementById("preview-gambar-modal");
+            const img = document.getElementById("preview-gambar-img");
+            const titleEl = document.getElementById("preview-gambar-judul");
+            const badgeEl = document.getElementById("preview-gambar-kategori");
+            if (!modal || !img) return;
+
+            img.onerror = null;
+            img.src = src || buatIlustrasiSVG(judul || "PRODUK", "PREVIEW", "#4f46e5", "#0f172a");
+            img.alt = judul || "Preview Produk";
+            if (titleEl) titleEl.innerText = judul || "Judul Produk";
+            if (badgeEl) badgeEl.innerText = kategori || "PREVIEW";
+
+            modal.classList.add("aktif");
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function tutupPreviewGambar() {
+            const modal = document.getElementById("preview-gambar-modal");
+            if (modal) modal.classList.remove("aktif");
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") tutupPreviewGambar();
+        });
+
+        const DAFTAR_PRODUK = [
+            { id: 1, kategori: "akun", badge: "AKUN AM • 1 BULAN", nama: "Akun AM Pro Private 1 Bulan", harga: "Rp 2.000", deskripsi: "Akun pribadi bebas watermark, support efek & XML lengkap.", gambar: buatIlustrasiSVG("AM PRO PRIVATE", "1 BULAN", "#4f46e5", "#0f172a") },
+            { id: 2, kategori: "akun", badge: "AKUN AM • 2 BULAN", nama: "Akun AM PrO PRIVATE", harga: "Rp 5.000", deskripsi: "Akses jangka panjang untuk editing video harian lebih hemat.", gambar: buatIlustrasiSVG("AM PRO TAHUNAN", "2 BULAN", "#6366f1", "#1e293b") },
+            { id: 3, kategori: "akun", badge: "AKUN AM • 3,5 BULAN", nama: "Akun AM PRO PRIVATE", harga: "Rp 6.500", deskripsi: "Solusi ekonomis untuk export proyek dengan fitur pro.", gambar: buatIlustrasiSVG("AM BULANAN", "3,5 BULAN", "#4f46e5", "#1e1b4b") },
+            { id: 4, kategori: "akun", badge: "AKUN AM • 1 TAHUN", nama: "Akun AM PRO TAHUNAN", harga: "Rp 35.000", deskripsi: "Sudah termasuk paket preset transisi & shaking siap pakai.", gambar: buatIlustrasiSVG("AM + XML PACK", "PRESET", "#06b6d4", "#0f172a") },
+            { id: 5, kategori: "poster", badge: "POSTER • CREATOR", nama: "Akun AM Creator Edition", harga: "Rp 45.000", deskripsi: "Cocok untuk editor konten jedag-jedug, amv, dan motion.", gambar: buatIlustrasiSVG("AM CREATOR", "EDITOR", "#7c3aed", "#172554") },
+            { id: 6, kategori: "poster", badge: "POSTER • SEKOLAH", nama: "Akun AM Siap Pakai (Instan)", harga: "Rp 18.000", deskripsi: "Proses cepat setelah konfirmasi pesanan via WhatsApp.", gambar: buatIlustrasiSVG("AM INSTAN", "READY", "#22d3ee", "#0c4a6e") },
+            { id: 7, kategori: "poster", badge: "POSTER • VIP", nama: "Akun AM VIP Support", harga: "Rp 65.000", deskripsi: "Prioritas bantuan apabila terjadi kendala login atau sinkronisasi.", gambar: buatIlustrasiSVG("AM VIP", "SUPPORT", "#6366f1", "#090d16") },
+            { id: 8, kategori: "poster", badge: "POSTER • EVENT", nama: "Desain Poster Event & Turnamen", harga: "Rp 25.000", deskripsi: "Tata letak bold & modern untuk poster mabar, lomba, atau event.", gambar: buatIlustrasiSVG("POSTER EVENT", "HD DESIGN", "#8b5cf6", "#1e3a8a") },
+            { id: 9, kategori: "poster", badge: "POSTER • PROMO", nama: "Desain Poster Promo Bisnis", harga: "Rp 20.000", deskripsi: "Menonjolkan promo diskon dan informasi produk secara jelas.", gambar: buatIlustrasiSVG("POSTER PROMO", "MARKETING", "#4f46e5", "#1e293b") },
+            { id: 10, kategori: "poster", badge: "POSTER • ANIME", nama: "Poster Karakter & Wallpaper", harga: "Rp 30.000", deskripsi: "Ilustrasi gaya modern dengan efek pencahayaan tajam.", gambar: buatIlustrasiSVG("POSTER KARAKTER", "NEON FX", "#6366f1", "#1e1b4b") },
+            { id: 11, kategori: "poster", badge: "POSTER • FEED IG", nama: "Poster Feed Instagram Carousel", harga: "Rp 40.000", deskripsi: "Desain bersambung rapi untuk profil brand atau katalog.", gambar: buatIlustrasiSVG("FEED CAROUSEL", "IG READY", "#06b6d4", "#1e293b") },
+            { id: 12, kategori: "poster", badge: "POSTER • KONSER", nama: "Poster Musik & Komunitas", harga: "Rp 28.000", deskripsi: "Tampilan estetik untuk jadwal acara, rilis lagu, atau gathering.", gambar: buatIlustrasiSVG("POSTER MUSIK", "STAGE", "#6366f1", "#0f172a") },
+            { id: 13, kategori: "poster", badge: "POSTER • BUNDLE", nama: "Paket 3 Poster Custom", harga: "Rp 60.000", deskripsi: "Lebih hemat untuk kebutuhan 3 desain poster sekaligus.", gambar: buatIlustrasiSVG("3X POSTER", "BUNDLE", "#7c3aed", "#0f172a") },
+            { id: 14, kategori: "poster", badge: "POSTER • REVISI", nama: "Poster Custom + Revisi 2x", harga: "Rp 35.000", deskripsi: "Bebas request warna, teks, dan ukuran sesuai kebutuhanmu.", gambar: buatIlustrasiSVG("CUSTOM POSTER", "2X REVISI", "#4f46e5", "#0f172a") }
+        ];
+
+        let kategoriAktif = "semua";
+        let daftarTampil = [...DAFTAR_PRODUK];
+
+        function renderEtalase(list) {
+            const grid = document.getElementById("grid-etalase");
+            const counter = document.getElementById("jumlah-tampil-produk");
+            if (!grid) return;
+
+            grid.innerHTML = "";
+            list.forEach((item) => {
+                const card = document.createElement("div");
+                card.className = "emerald-card p-4 flex flex-col justify-between";
+
+                const namaAman = item.nama.replace(/'/g, "");
+                card.innerHTML = `
+                    <div>
+                        <div onclick="bukaPreviewGambar(this.querySelector('img').currentSrc || this.querySelector('img').src, '${namaAman}', '${item.badge}')"
+                            title="Klik untuk memperbesar gambar"
+                            class="w-full h-40 rounded-xl overflow-hidden mb-3 bg-slate-100 border border-slate-200 relative group cursor-zoom-in">
+                            <img src="${item.gambar}" alt="${item.nama}" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
+                            <span class="absolute top-2.5 right-2.5 bg-white/95 border border-slate-200 text-slate-900 font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">${item.badge}</span>
+                            <span class="absolute bottom-2.5 left-2.5 bg-slate-900/80 text-white font-mono text-[10px] px-2.5 py-0.5 rounded-full opacity-95 group-hover:opacity-100 transition-opacity">Lihat Gambar</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900 mb-1">${item.nama}</h3>
+                        <div class="text-lg font-extrabold text-[#4f46e5] mb-1.5">${item.harga}</div>
+                        <p class="text-slate-500 text-xs leading-relaxed mb-4">${item.deskripsi}</p>
+                    </div>
+                    <button type="button" onclick="bukaQuickOrder('${namaAman}', '${item.harga}')" class="btn-emerald w-full py-2.5 rounded-xl text-xs cursor-pointer">
+                        Pesan Sekarang
+                    </button>
+                `;
+                grid.appendChild(card);
+            });
+
+            if (counter) {
+                counter.innerText = `${list.length} Produk`;
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function filterProduk(kategori, tombol) {
+            kategoriAktif = kategori;
+
+            document.querySelectorAll(".btn-filter").forEach((btn) => {
+                if (btn.closest(".bg-slate-50")) {
+                    btn.classList.remove("active");
+                }
+            });
+            if (tombol) tombol.classList.add("active");
+
+            if (kategori === "semua") {
+                daftarTampil = [...DAFTAR_PRODUK];
+            } else {
+                daftarTampil = DAFTAR_PRODUK.filter((item) => item.kategori === kategori);
+            }
+            renderEtalase(daftarTampil);
+        }
+
+        function acakProduk() {
+            const basis = kategoriAktif === "semua"
+                ? [...DAFTAR_PRODUK]
+                : DAFTAR_PRODUK.filter((item) => item.kategori === kategoriAktif);
+
+            for (let i = basis.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [basis[i], basis[j]] = [basis[j], basis[i]];
+            }
+            daftarTampil = basis;
+            renderEtalase(daftarTampil);
+        }
+
+        function bukaQuickOrder(nama, harga) {
+            let namaClient = "Pengunjung";
+            try { namaClient = localStorage.getItem("rdxy_client_name") || "Pengunjung"; } catch (e) {}
+
+            document.getElementById("modal-nama-produk").innerText = nama;
+            document.getElementById("modal-detail-produk").innerText = harga;
+
+            const teks = `Halo Admin RDXY.store, saya *${namaClient}* mau pesan:\n• Produk: *${nama}*\n• Harga: *${harga}*`;
+            document.getElementById("modal-wa-link").href = `https://wa.me/${NOMOR_WA_ADMIN}?text=${encodeURIComponent(teks)}`;
+            document.getElementById("order-modal").classList.add("open");
+        }
+
+        function tutupQuickOrder() {
+            document.getElementById("order-modal").classList.remove("open");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderEtalase(daftarTampil);
+        });
+    </script>
+</body>
+</html>
